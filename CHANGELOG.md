@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The rate-limit message now also covers the per-plan limit on requests running at once (Free 2, Pro 10, Business 50), which the API enforces from this release.
+- README: plan limits table includes requests at once.
+
 ## 0.1.0
 
 First release.

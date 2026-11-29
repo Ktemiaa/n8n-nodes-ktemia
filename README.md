@@ -98,11 +98,11 @@ The node is usable as a tool, so an n8n **AI Agent** can look up codes and run s
 
 Every request except Get Key Status counts against the account's monthly quota. Every key on an account shares that quota.
 
-| Plan | Requests a month | Per second |
-|---|---|---|
-| Free | 100 | 2 |
-| Pro | 20,000 | 20 |
-| Business | 750,000 | 100 |
+| Plan | Requests a month | Per second | At once |
+|---|---|---|---|
+| Free | 100 | 2 | 2 |
+| Pro | 20,000 | 20 | 10 |
+| Business | 750,000 | 100 | 50 |
 
 See [pricing](https://www.ktemia.com/pricing/). Run **Account > Get Key Status** at any time to see what is left and when it resets.
 

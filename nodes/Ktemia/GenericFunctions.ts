@@ -211,7 +211,7 @@ function describe(error: KtemiaApiError): string | undefined {
 		case 'QUOTA_EXCEEDED':
 			return `The monthly request quota is used up, so the node did not retry. Every key on the account shares the quota, so another key will not help. Run Account > Get Key Status (free) to see the reset date, or upgrade at ${PRICING_URL}.`;
 		case 'RATE_LIMIT_EXCEEDED':
-			return 'Still rate limited after 3 retries. Slow the workflow down, or upgrade for a higher per-second limit.';
+			return 'Still rate limited after 3 retries. Slow the workflow down or run fewer items at the same time (each plan caps requests running at once: Free 2, Pro 10, Business 50), or upgrade for higher limits.';
 		case 'SEARCH_EXPIRED':
 			return 'Search tokens expire 60 minutes after the search starts. Run the search again.';
 		case 'INVALID_SEARCH_TOKEN':
