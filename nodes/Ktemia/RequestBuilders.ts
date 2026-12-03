@@ -122,6 +122,10 @@ export function buildFlightBody(params: FlightParams): IDataObject {
 		body.passengers = passengers;
 	}
 
+	const checked = isSet(fields.checkedBags) ? toInteger(fields.checkedBags, 'checkedBags', 0, 2) : 0;
+	const carryOn = isSet(fields.carryOnBags) ? toInteger(fields.carryOnBags, 'carryOnBags', 0, 1) : 0;
+	if (checked > 0 || carryOn > 0) body.bags = { checked, carryOn };
+
 	if (isSet(fields.maxStops)) body.maxStops = toInteger(fields.maxStops, 'maxStops', 0, 2);
 	if (isSet(fields.airlines)) {
 		const airlines = listField(fields.airlines, 'airlines', 20).map((code) => code.toUpperCase());

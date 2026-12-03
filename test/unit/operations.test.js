@@ -199,6 +199,37 @@ describe('Flight search', () => {
 		});
 	});
 
+	const bagCases = [
+		['both bag counts set', { checkedBags: 2, carryOnBags: 1 }, { checked: 2, carryOn: 1 }],
+		['only checked bags set', { checkedBags: 1 }, { checked: 1, carryOn: 0 }],
+		['only carry-on bags set', { carryOnBags: 1, checkedBags: 0 }, { checked: 0, carryOn: 1 }],
+		['no bag counts set', {}, undefined],
+		['both bag counts zero', { checkedBags: 0, carryOnBags: 0 }, undefined],
+	];
+	for (const [label, fields, bags] of bagCases) {
+		it(`bags: ${label}`, async () => {
+			const date = future(20);
+			const { calls } = await run({
+				params: {
+					resource: 'flight',
+					operation: 'search',
+					tripType: 'oneWay',
+					origin: 'JFK',
+					destination: 'LAX',
+					departureDate: date,
+					additionalFields: fields,
+					returnAll: false,
+					splitIntoItems: false,
+				},
+				responses: [{ body: { searchToken: 't' } }, { body: { flights: [] } }],
+			});
+			const expected = { origin: 'JFK', destination: 'LAX', departureDate: date };
+			if (bags) expected.bags = bags;
+			assert.deepEqual(calls[0].body, expected);
+			if (!bags) assert.equal('bags' in calls[0].body, false);
+		});
+	}
+
 	const invalid = [
 		['a single multi-city leg', { tripType: 'multiCity', legs: { leg: [{ origin: 'JFK', destination: 'LAX', date: future(5) }] } }, 'legs'],
 		['legs out of order', { tripType: 'multiCity', legs: { leg: [{ origin: 'JFK', destination: 'LAX', date: future(9) }, { origin: 'LAX', destination: 'SFO', date: future(5) }] } }, 'legs[1].date'],
@@ -209,6 +240,8 @@ describe('Flight search', () => {
 		['a return before departure', { tripType: 'roundTrip', origin: 'JFK', destination: 'LAX', departureDate: future(9), returnDate: future(5) }, 'returnDate'],
 		['more lap infants than adults', { tripType: 'oneWay', origin: 'JFK', destination: 'LAX', departureDate: future(5), additionalFields: { adults: 1, infantsOnLap: 2 } }, 'infantsOnLap'],
 		['ten travellers', { tripType: 'oneWay', origin: 'JFK', destination: 'LAX', departureDate: future(5), additionalFields: { adults: 9, children: 1 } }, 'passengers'],
+		['three checked bags', { tripType: 'oneWay', origin: 'JFK', destination: 'LAX', departureDate: future(5), additionalFields: { checkedBags: 3 } }, 'checkedBags'],
+		['two carry-on bags', { tripType: 'oneWay', origin: 'JFK', destination: 'LAX', departureDate: future(5), additionalFields: { carryOnBags: 2 } }, 'carryOnBags'],
 	];
 	for (const [label, fields, param] of invalid) {
 		it(`rejects ${label} without spending a request`, async () => {

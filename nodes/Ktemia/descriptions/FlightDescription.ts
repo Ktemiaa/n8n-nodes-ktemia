@@ -184,6 +184,24 @@ export const flightFields: INodeProperties[] = [
 				description: 'Which cabin to search',
 			},
 			{
+				displayName: 'Carry-on Bags',
+				name: 'carryOnBags',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0, maxValue: 1 },
+				description:
+					'Per traveller. Prices then include these bag fees for the whole trip; sellers without published bag fees are left out.',
+			},
+			{
+				displayName: 'Checked Bags',
+				name: 'checkedBags',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0, maxValue: 2 },
+				description:
+					'Per traveller. Prices then include these bag fees for the whole trip; sellers without published bag fees are left out.',
+			},
+			{
 				displayName: 'Children',
 				name: 'children',
 				type: 'number',
