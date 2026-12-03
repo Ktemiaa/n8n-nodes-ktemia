@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-ktemia",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n node for the Ktemia travel search API: compare flight, hotel, and rental car prices across 100+ providers",
 	"license": "MIT",
 	"homepage": "https://www.ktemia.com",
