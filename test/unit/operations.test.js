@@ -373,6 +373,64 @@ describe('Hotel', () => {
 			{ id: 'b', hotelId: '5782', page: 2, hasMore: false },
 		]);
 	});
+
+	it('Get Price reads one property for one stay, in one call', async () => {
+		const checkin = future(40);
+		const checkout = future(42);
+		const { calls, json } = await run({
+			params: {
+				resource: 'hotel',
+				operation: 'getPrice',
+				hotelId: ' 5782 ',
+				checkin,
+				checkout,
+				priceFields: { adults: 3, rooms: 2, childAges: '4, 9', country: 'gb' },
+			},
+			responses: [{ body: { hotelId: '5782', available: true, price: { amount: 1793 } } }],
+		});
+		assert.deepEqual(only(calls[0]), {
+			method: 'GET',
+			url: `${BASE}/hotels/price`,
+			// A query string carries the ages as one value, not as repeats.
+			qs: { hotelId: '5782', checkin, checkout, adults: 3, rooms: 2, childAges: '4,9', country: 'GB' },
+			body: undefined,
+		});
+		// One property is one item: nothing to split.
+		assert.equal(calls.length, 1);
+		assert.deepEqual(json, [{ hotelId: '5782', available: true, price: { amount: 1793 } }]);
+	});
+
+	it('Get Price refuses a city id dressed up as a property', async () => {
+		const { calls, error } = await runError({
+			params: {
+				resource: 'hotel',
+				operation: 'getPrice',
+				hotelId: '   ',
+				checkin: future(40),
+				checkout: future(42),
+				priceFields: {},
+			},
+		});
+		assert.equal(calls.length, 0);
+		assert.match(error.message, /hotelId/);
+	});
+
+	it('Get Price holds the stay to the same 1 to 30 nights as a search', async () => {
+		for (const nights of [0, 31]) {
+			const { calls, error } = await runError({
+				params: {
+					resource: 'hotel',
+					operation: 'getPrice',
+					hotelId: '5782',
+					checkin: future(10),
+					checkout: future(10 + nights),
+					priceFields: {},
+				},
+			});
+			assert.equal(calls.length, 0);
+			assert.match(error.message, /1 to 30 nights/);
+		}
+	});
 });
 
 describe('Car', () => {

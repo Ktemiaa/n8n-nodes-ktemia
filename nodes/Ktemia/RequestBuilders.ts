@@ -178,6 +178,36 @@ export function buildHotelBody(params: HotelParams): IDataObject {
 	return body;
 }
 
+export function buildPriceQuery(
+	hotelId: unknown,
+	checkin: unknown,
+	checkout: unknown,
+	fields: IDataObject,
+): IDataObject {
+	const qs: IDataObject = {
+		hotelId: requireText(
+			hotelId,
+			'hotelId',
+			'Use the hotelId of a property from Lookup > Find Hotel Location. A locationId is its city.',
+		),
+		checkin: toDate(checkin, 'checkin'),
+		checkout: toDate(checkout, 'checkout'),
+	};
+	const nights = daysBetween(qs.checkin as string, qs.checkout as string);
+	if (nights < 1 || nights > 30) {
+		throw new KtemiaValidationError('checkout', `checkout must be 1 to 30 nights after checkin, got ${nights}`);
+	}
+	if (isSet(fields.adults)) qs.adults = toInteger(fields.adults, 'adults', 1, 16);
+	if (isSet(fields.rooms)) qs.rooms = toInteger(fields.rooms, 'rooms', 1, 8);
+	if (isSet(fields.childAges)) {
+		// A query string carries a list as one comma-separated value.
+		const ages = listField(fields.childAges, 'childAges', 6).map((age) => toInteger(age, 'childAges', 0, 17));
+		if (ages.length > 0) qs.childAges = ages.join(',');
+	}
+	if (isSet(fields.country)) qs.country = String(fields.country).trim().toUpperCase();
+	return qs;
+}
+
 export function buildReviewQuery(hotelId: unknown, fields: IDataObject): IDataObject {
 	const qs: IDataObject = {
 		hotelId: requireText(hotelId, 'hotelId', 'Use the hotel ID from a hotel search result.'),
