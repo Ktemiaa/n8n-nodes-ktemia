@@ -4,6 +4,7 @@ import { countryField, detailsFields, nextPageFields, pagingFields, sortOrderOpt
 const show = { resource: ['hotel'] };
 const showSearch = { resource: ['hotel'], operation: ['search'] };
 const showReviews = { resource: ['hotel'], operation: ['getReviews'] };
+const showPrice = { resource: ['hotel'], operation: ['getPrice'] };
 
 const MONTHS = [
 	'January',
@@ -39,6 +40,13 @@ export const hotelOperations: INodeProperties[] = [
 				value: 'getNextPage',
 				description: 'Read more results of an earlier hotel search. Costs one request per page.',
 				action: 'Get the next page of hotels',
+			},
+			{
+				name: 'Get Price',
+				value: 'getPrice',
+				description:
+					'Price one property for one stay, without searching its city. Costs one request.',
+				action: 'Get the price of one hotel',
 			},
 			{
 				name: 'Get Reviews',
@@ -223,6 +231,70 @@ export const hotelFields: INodeProperties[] = [
 		default: true,
 		displayOptions: { show: showReviews },
 		description: 'Whether to output one item per review. When off, the page of reviews is one item.',
+	},
+	{
+		displayName: 'Hotel ID',
+		name: 'hotelId',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: '5782',
+		displayOptions: { show: showPrice },
+		description:
+			'The hotelId of one property, from Lookup > Find Hotel Location. A locationId is a city, not a property, and is rejected.',
+	},
+	{
+		displayName: 'Check-In Date',
+		name: 'checkin',
+		type: 'dateTime',
+		required: true,
+		default: '',
+		displayOptions: { show: showPrice },
+		description: 'Cannot be in the past',
+	},
+	{
+		displayName: 'Check-Out Date',
+		name: 'checkout',
+		type: 'dateTime',
+		required: true,
+		default: '',
+		displayOptions: { show: showPrice },
+		description: 'At least one night and at most 30 nights after check-in',
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'priceFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: { show: showPrice },
+		options: [
+			{
+				displayName: 'Adults',
+				name: 'adults',
+				type: 'number',
+				default: 2,
+				typeOptions: { minValue: 1, maxValue: 16 },
+				description: 'Adults, 1 to 16',
+			},
+			{
+				displayName: 'Child Ages',
+				name: 'childAges',
+				type: 'string',
+				default: '',
+				placeholder: '4, 9',
+				description: 'Comma-separated ages, 0 to 17, up to 6 children',
+			},
+			{ ...countryField() },
+			{
+				displayName: 'Rooms',
+				name: 'rooms',
+				type: 'number',
+				default: 1,
+				typeOptions: { minValue: 1, maxValue: 8 },
+				description: 'Rooms, 1 to 8',
+			},
+		],
 	},
 	{
 		displayName: 'Additional Fields',

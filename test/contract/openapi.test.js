@@ -88,6 +88,7 @@ describe('contract with the live OpenAPI spec', () => {
 			'POST /hotels/search',
 			'GET /hotels/results',
 			'GET /hotels/details',
+			'GET /hotels/price',
 			'GET /hotels/reviews',
 			'GET /cars/locations',
 			'POST /cars/search',
@@ -95,11 +96,29 @@ describe('contract with the live OpenAPI spec', () => {
 			'GET /cars/details',
 			'GET /key',
 		]);
+		// Hotel price monitors are an account's own stored state rather than a
+		// search: creating one commits the account to repeated spending on a
+		// schedule, and reading one back is only useful over days or weeks.
+		// That belongs in the dashboard and the MCP server, where a person or
+		// an agent can see what is already being followed, not in a workflow
+		// step that may run on every execution. Listed rather than ignored so
+		// that a genuinely new endpoint still fails this test.
+		const outOfScope = new Set([
+			'GET /hotels/monitors',
+			'POST /hotels/monitors',
+			'GET /hotels/monitors/{monitorId}',
+			'PATCH /hotels/monitors/{monitorId}',
+			'DELETE /hotels/monitors/{monitorId}',
+			'POST /hotels/monitors/{monitorId}/check',
+			'GET /hotels/monitors/{monitorId}/history',
+		]);
 		const inSpec = [];
 		for (const [path, methods] of Object.entries(spec.paths)) {
 			for (const method of Object.keys(methods)) inSpec.push(`${method.toUpperCase()} ${path}`);
 		}
-		const missing = inSpec.filter((operation) => !covered.has(operation));
+		const missing = inSpec.filter(
+			(operation) => !covered.has(operation) && !outOfScope.has(operation),
+		);
 		assert.deepEqual(missing, [], `Operations in the spec the node does not cover: ${missing.join(', ')}`);
 	});
 

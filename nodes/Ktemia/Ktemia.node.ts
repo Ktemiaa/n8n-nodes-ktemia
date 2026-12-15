@@ -30,6 +30,7 @@ import {
 	buildFlightBody,
 	buildHotelBody,
 	buildLookupQuery,
+	buildPriceQuery,
 	buildReviewQuery,
 } from './RequestBuilders';
 
@@ -201,6 +202,23 @@ export class Ktemia implements INodeType {
 					const body = await ktemiaRequest.call(this, 'GET', lookup.path, { qs });
 					for (const match of resultsOf(body, lookup.resultsKey)) {
 						returnData.push({ json: match, pairedItem: { item: i } });
+					}
+					continue;
+				}
+
+				if (resource === 'hotel' && operation === 'getPrice') {
+					const fields = this.getNodeParameter('priceFields', i, {}) as IDataObject;
+					const qs = buildPriceQuery(
+						this.getNodeParameter('hotelId', i),
+						this.getNodeParameter('checkin', i),
+						this.getNodeParameter('checkout', i),
+						fields,
+					);
+					const body = await ktemiaRequest.call(this, 'GET', '/hotels/price', { qs });
+					// One property, one stay, one item: there is nothing to split.
+					returnData.push({ json: body, pairedItem: { item: i } });
+					if (body.available === false) {
+						hint(this, 'That property has nothing bookable for those dates.');
 					}
 					continue;
 				}

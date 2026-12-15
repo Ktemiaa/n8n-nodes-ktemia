@@ -39,6 +39,7 @@ The key is sent as the `X-API-Key` header to `https://api.ktemia.com` only. The 
 | Hotel | Search | Hotels and other stays, with stars, rating, and amenity filters | 2 |
 | Hotel | Get Next Page | More results of an earlier search | 1 per page |
 | Hotel | Get Details | Every seller's price and booking link for one hotel | 1 |
+| Hotel | Get Price | What one property costs for one stay, without searching its city | 1 |
 | Hotel | Get Reviews | Guest reviews from Booking.com, Agoda, and Priceline, 10 per page | 1 |
 | Car | Search | Rental cars at any city or airport | 2 |
 | Car | Get Next Page | More results of an earlier search | 1 per page |
