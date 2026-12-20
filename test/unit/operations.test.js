@@ -352,7 +352,7 @@ describe('Hotel', () => {
 					sortBy: 'lowestScore',
 					travelerTypes: ['families', 'solo'],
 					months: [6, 7, 8],
-					sources: ['booking'],
+					sources: ['booking'], // left over in an older workflow; not sent
 					search: 'noise',
 					page: 2,
 				},
@@ -364,7 +364,6 @@ describe('Hotel', () => {
 			sortBy: 'lowestScore',
 			travelerTypes: 'families,solo',
 			months: '6,7,8',
-			sources: 'booking',
 			search: 'noise',
 			page: 2,
 		});

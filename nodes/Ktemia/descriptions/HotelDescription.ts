@@ -342,18 +342,6 @@ export const hotelFields: INodeProperties[] = [
 				],
 			},
 			{
-				displayName: 'Sources',
-				name: 'sources',
-				type: 'multiOptions',
-				default: [],
-				options: [
-					{ name: 'Agoda', value: 'agoda' },
-					{ name: 'Booking.com', value: 'booking' },
-					{ name: 'Priceline', value: 'priceline' },
-				],
-				description: 'Read reviews from only these sites. Leave it out to read all three.',
-			},
-			{
 				displayName: 'Traveler Types',
 				name: 'travelerTypes',
 				type: 'multiOptions',
