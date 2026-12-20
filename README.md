@@ -103,6 +103,7 @@ Every request except Get Key Status counts against the account's monthly quota. 
 |---|---|---|---|
 | Free | 100 | 2 | 2 |
 | Pro | 20,000 | 20 | 10 |
+| Growth | 100,000 | 30 | 20 |
 | Business | 500,000 | 50 | 50 |
 
 See [pricing](https://www.ktemia.com/pricing/). Run **Account > Get Key Status** at any time to see what is left and when it resets.
@@ -139,14 +140,12 @@ npm run test:contract  # check fields and options against the live OpenAPI spec
 KTEMIA_API_KEY=... node scripts/live-check.js  # real API, about 17 requests
 ```
 
-## Learn more
+## Guides
 
-- [Best Travel API in 2026: Access and Coverage](https://www.ktemia.com/blog/best-travel-api/)
-- [Flight Search API: Compare Fares for a Route](https://www.ktemia.com/blog/flight-search-api/)
-- [Hotel Price API: Every Booking Site in One Call](https://www.ktemia.com/blog/hotel-price-api/)
-- [Car Rental API: Compare Vehicles](https://www.ktemia.com/blog/car-rental-api/)
-- [How to Add a Flights MCP in Cursor or Claude](https://www.ktemia.com/blog/flights-mcp/)
-- [More on the Ktemia blog](https://www.ktemia.com/blog/)
+- [Flight search API](https://www.ktemia.com/blog/flight-search-api/) · [Google Flights API alternative](https://www.ktemia.com/blog/google-flights-api/) · [Kiwi Tequila API](https://www.ktemia.com/blog/kiwi-tequila-api/) · [Amadeus API vs Skyscanner API](https://www.ktemia.com/blog/amadeus-api-vs-skyscanner-api/)
+- [Hotel price API](https://www.ktemia.com/blog/hotel-price-api/) · [Hotel price drop alerts](https://www.ktemia.com/blog/hotel-price-drop-alerts/) · [Google Hotels API](https://www.ktemia.com/blog/google-hotels-api/) · [Booking.com API](https://www.ktemia.com/blog/booking-com-api/) · [Expedia API alternative](https://www.ktemia.com/blog/expedia-api-alternative/)
+- [Car rental API](https://www.ktemia.com/blog/car-rental-api/) · [Car rental aggregator API](https://www.ktemia.com/blog/car-rental-aggregator-api/)
+- [Best travel API in 2026](https://www.ktemia.com/blog/best-travel-api/) · [Travel API pricing](https://www.ktemia.com/blog/travel-api-pricing/) · [Travel MCP server](https://www.ktemia.com/blog/travel-mcp-server/) · [AI travel deal finder](https://www.ktemia.com/blog/ai-travel-deal-finder/)
 
 ## Resources
 
