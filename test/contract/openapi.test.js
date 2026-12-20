@@ -137,6 +137,11 @@ describe('contract with the live OpenAPI spec', () => {
 				if (resource === 'flight' && PASSENGER_FIELDS.has(field.name)) {
 					target = resolve(schema.properties.passengers).properties[field.name];
 				}
+				// The node's two bag counts are sent as one `bags` object.
+				const BAG_FIELDS = { checkedBags: 'checked', carryOnBags: 'carryOn' };
+				if (resource === 'flight' && BAG_FIELDS[field.name]) {
+					target = resolve(schema.properties.bags).properties[BAG_FIELDS[field.name]];
+				}
 				assert.ok(target, `${resource}.${field.name} is not in the spec`);
 				const allowed = enumOf(target);
 				if (allowed && field.options) {

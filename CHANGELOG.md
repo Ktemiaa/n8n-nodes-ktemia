@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Plan limits include Growth: 100,000 requests a month, 20 running at once. The rate-limit message names it too.
+- README: Guides section linking each Ktemia guide by topic.
+- Hotel reviews: the Sources filter is gone, matching the API, which no longer takes `sources`.
+
 ## 0.1.1
 
 - The rate-limit message now also covers the per-plan limit on requests running at once (Free 2, Pro 10, Business 50), which the API enforces from this release.

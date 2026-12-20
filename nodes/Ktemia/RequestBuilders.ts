@@ -214,7 +214,7 @@ export function buildReviewQuery(hotelId: unknown, fields: IDataObject): IDataOb
 	};
 	if (isSet(fields.sortBy)) qs.sortBy = fields.sortBy;
 	// The API reads a list as one comma-separated value.
-	for (const key of ['travelerTypes', 'months', 'sources']) {
+	for (const key of ['travelerTypes', 'months']) {
 		if (isSet(fields[key])) qs[key] = toList(fields[key]).join(',');
 	}
 	if (isSet(fields.search)) qs.search = String(fields.search).trim();
