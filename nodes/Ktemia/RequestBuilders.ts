@@ -174,6 +174,7 @@ export function buildHotelBody(params: HotelParams): IDataObject {
 		const providers = listField(fields.providers, 'providers', 10);
 		if (providers.length > 0) body.providers = providers;
 	}
+	if (isSet(fields.propertyTypes)) body.propertyTypes = fields.propertyTypes;
 	copyCommon(body, fields);
 	return body;
 }

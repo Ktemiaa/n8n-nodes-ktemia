@@ -172,6 +172,20 @@ export const hotelFields: INodeProperties[] = [
 				description: 'Keep hotels with at least this many stars. Unrated properties are left out.',
 			},
 			{
+				displayName: 'Property Types',
+				name: 'propertyTypes',
+				type: 'multiOptions',
+				default: [],
+				options: [
+					{ name: 'Apartment', value: 'apartment' },
+					{ name: 'Condo', value: 'condo' },
+					{ name: 'House', value: 'house' },
+					{ name: 'Villa', value: 'villa' },
+				],
+				description:
+					'Keep only these kinds of home, matched as any of them. Hotels and other stays are left out when this is set.',
+			},
+			{
 				displayName: 'Providers',
 				name: 'providers',
 				type: 'string',
