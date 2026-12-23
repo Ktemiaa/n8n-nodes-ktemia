@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Hotel search: Property Types option (house, apartment, condo, villa) keeps only those kinds of home and leaves hotels out.
+
 ## 0.1.3
 
 - Plan limits include Growth: 100,000 requests a month, 20 running at once. The rate-limit message names it too.
